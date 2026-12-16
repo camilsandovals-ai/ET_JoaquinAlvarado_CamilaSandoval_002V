@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tramoya.controller.PrincipalController"
+      stylesheets="@estilos.css"
+      styleClass="raiz"
+      spacing="12"
+      prefWidth="1150"
+      prefHeight="650">
+
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <children>
+
+        <!-- Encabezado (I1: tema del atelier) -->
+        <VBox styleClass="encabezado" spacing="2">
+            <children>
+                <Label text="Atelier Tramoya" styleClass="titulo"/>
+                <Label text="Encargos de confección y ajustes de vestuario escénico" styleClass="subtitulo"/>
+            </children>
+        </VBox>
+
+        <!-- Búsqueda (RF3), filtro por tipo (I3) e indicadores (I4) -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <children>
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar"
+                           promptText="Código (VES-0001) o nombre de la agrupación"
+                           prefWidth="330"/>
+
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="150"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblCantidadEncargos" text="Encargos registrados: 0" styleClass="indicador"/>
+                <Label fx:id="lblValorTotal" text="Valor total: $0" styleClass="indicador"/>
+            </children>
+        </HBox>
+
+        <!-- Tabla de encargos (RF2) -->
+        <TableView fx:id="tblEncargos" VBox.vgrow="ALWAYS">
+            <placeholder>
+                <Label text="No hay encargos para mostrar."/>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                <TableColumn fx:id="colAgrupacion" text="Agrupación" prefWidth="190"/>
+                <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="250"/>
+                <TableColumn fx:id="colFecha" text="Fecha registro" prefWidth="110"/>
+                <TableColumn fx:id="colUnidades" text="Unidades" prefWidth="80"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                <TableColumn fx:id="colValor" text="Valor" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <!-- Leyenda de colores por estado (I2) -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <children>
+                <Label text="Estados:"/>
+                <Label text="Registrado" styleClass="leyenda,leyenda-registrado"/>
+                <Label text="En proceso" styleClass="leyenda,leyenda-en-proceso"/>
+                <Label text="Listo" styleClass="leyenda,leyenda-listo"/>
+                <Label text="Cerrado" styleClass="leyenda,leyenda-cerrado"/>
+            </children>
+        </HBox>
+
+        <!-- Acciones -->
+        <HBox alignment="CENTER" spacing="12">
+            <children>
+                <Button fx:id="btnRegistrar" text="Registrar encargo"
+                        styleClass="boton-principal" onAction="#onRegistrar"/>
+                <Button fx:id="btnEditar" text="Editar seleccionado" onAction="#onEditar"/>
+                <Button fx:id="btnAvanzarEstado" text="Avanzar estado" styleClass="boton-estado" onAction="#onAvanzarEstado"/>
+                <Button fx:id="btnEliminar" text="Eliminar seleccionado"
+                        styleClass="boton-peligro" onAction="#onEliminar"/>
+            </children>
+        </HBox>
+
+        <Label fx:id="lblMensaje" text="Iniciando..." styleClass="mensaje" wrapText="true" maxWidth="Infinity"/>
+
+    </children>
+
+</VBox>

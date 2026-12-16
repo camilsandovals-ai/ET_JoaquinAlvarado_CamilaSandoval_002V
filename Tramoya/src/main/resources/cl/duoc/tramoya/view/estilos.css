@@ -1,0 +1,218 @@
+/* ============================================================
+   RF7. Hoja de estilos propia de la aplicación (todas las vistas)
+   I1.  Tema acorde al contexto: telón de teatro (burdeo),
+        detalles dorados y fondo color lino, como un atelier.
+   ============================================================ */
+
+/* ---------- Base ---------- */
+.raiz {
+    -fx-background-color: #FBF6EE;          /* lino */
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #2E2A2B;                 /* carbón */
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    -fx-background-color: #6B1E2E;          /* burdeo telón */
+    -fx-background-radius: 8;
+    -fx-padding: 12 16 12 16;
+    -fx-border-color: transparent transparent #C9A227 transparent;   /* línea dorada */
+    -fx-border-width: 0 0 3 0;
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F5E6C8;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #E8D9B5;
+}
+
+.titulo-formulario {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B1E2E;
+}
+
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: #8C2F45;
+}
+
+/* ---------- Indicadores (I4) ---------- */
+.indicador {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C9A227;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B1E2E;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: #EFE4D2;
+    -fx-text-fill: #2E2A2B;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #E3D3B8;
+}
+
+.boton-principal {
+    -fx-background-color: #6B1E2E;
+    -fx-text-fill: #F5E6C8;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #8C2F45;
+}
+
+.boton-estado {
+    -fx-background-color: #C9A227;      /* dorado: cambio de estado */
+    -fx-text-fill: #2E2A2B;
+}
+
+.boton-estado:hover {
+    -fx-background-color: #D9B640;
+}
+
+.boton-peligro {
+    -fx-background-color: #B23A48;
+    -fx-text-fill: #FFFFFF;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ---------- Campos ---------- */
+.text-field, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D8C7A6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #6B1E2E;
+}
+
+.error {
+    -fx-text-fill: #B91C1C;
+    -fx-font-weight: bold;
+}
+
+.mensaje {
+    -fx-text-fill: #5A4E4F;
+}
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-border-color: #D8C7A6;
+    -fx-background-color: #FFFFFF;
+    /* Colores de selección que usa JavaFX por defecto (reemplazan el azul) */
+    -fx-selection-bar: #6B1E2E;
+    -fx-selection-bar-non-focused: #8C2F45;
+    -fx-focus-color: #C9A227;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Encabezados: se pinta cada encabezado, no solo el fondo, para que no quede gris */
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #6B1E2E;
+}
+
+.table-view .column-header {
+    -fx-border-color: transparent #8C2F45 transparent transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #F5E6C8;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .arrow {
+    -fx-background-color: #F5E6C8;      /* flecha de orden */
+}
+
+.table-view .table-row-cell .table-cell {
+    -fx-text-fill: #2E2A2B;
+}
+
+/* ---------- I2. Estado visible en la tabla: un color por estado ----------
+   Se usa ".table-view .table-row-cell.fila-..." para que estas reglas tengan
+   más prioridad que los estilos por defecto de JavaFX. */
+.table-view .table-row-cell.fila-registrado {
+    -fx-background-color: #E3ECF7;      /* azul suave: recién ingresado */
+}
+
+.table-view .table-row-cell.fila-en-proceso {
+    -fx-background-color: #FFEDB8;      /* ámbar: en el taller */
+}
+
+.table-view .table-row-cell.fila-listo {
+    -fx-background-color: #D4EDCB;      /* verde: listo para entregar */
+}
+
+.table-view .table-row-cell.fila-cerrado {
+    -fx-background-color: #E0DCDE;      /* gris: cerrado, no editable (R1) */
+}
+
+.table-view .table-row-cell.fila-cerrado .table-cell {
+    -fx-text-fill: #6F676A;
+    -fx-font-style: italic;
+}
+
+/* Fila seleccionada: van DESPUÉS de las reglas de estado y con la misma
+   prioridad más :selected, para que ganen y el texto quede legible */
+.table-view .table-row-cell.fila-registrado:selected,
+.table-view .table-row-cell.fila-en-proceso:selected,
+.table-view .table-row-cell.fila-listo:selected,
+.table-view .table-row-cell.fila-cerrado:selected {
+    -fx-background-color: #6B1E2E;
+    -fx-background-insets: 0;
+    -fx-table-cell-border-color: #8C2F45;
+}
+
+.table-view .table-row-cell.fila-registrado:selected .table-cell,
+.table-view .table-row-cell.fila-en-proceso:selected .table-cell,
+.table-view .table-row-cell.fila-listo:selected .table-cell,
+.table-view .table-row-cell.fila-cerrado:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Leyenda de estados bajo la tabla */
+.leyenda {
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #D8C7A6;
+}
+
+.leyenda-registrado { -fx-background-color: #E3ECF7; }
+.leyenda-en-proceso { -fx-background-color: #FFEDB8; }
+.leyenda-listo      { -fx-background-color: #D4EDCB; }
+.leyenda-cerrado    { -fx-background-color: #E0DCDE; -fx-font-style: italic; }
+
+/* ---------- Cuadros de diálogo (Alert) ---------- */
+.dialog-pane {
+    -fx-background-color: #FBF6EE;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #EFE4D2;
+}

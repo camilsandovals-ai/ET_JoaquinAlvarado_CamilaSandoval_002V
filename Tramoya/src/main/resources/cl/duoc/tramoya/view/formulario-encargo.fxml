@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tramoya.controller.FormularioEncargoController"
+      stylesheets="@estilos.css"
+      styleClass="raiz"
+      spacing="10"
+      prefWidth="520">
+
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <children>
+
+        <Label fx:id="lblTitulo" text="Registrar encargo" styleClass="titulo-formulario"/>
+
+        <!-- Datos comunes -->
+        <Label text="Datos del encargo" styleClass="seccion"/>
+        <GridPane hgap="12" vgap="8">
+            <children>
+                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbTipo" promptText="Seleccione" prefWidth="300"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtCodigo" promptText="Ejemplo: VES-0001"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtDescripcion" promptText="Ejemplo: Vestidos para obra de época"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Unidades (1 a 10):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtUnidades" promptText="Ejemplo: 2"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Estado (actual o siguiente):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <ComboBox fx:id="cmbEstado" prefWidth="300"
+                          GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            </children>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Agrupación solicitante (RF1 / C4) -->
+        <Label text="Agrupación solicitante" styleClass="seccion"/>
+        <GridPane hgap="12" vgap="8">
+            <children>
+                <Label text="Registrada:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbAgrupacion" promptText="Seleccione una agrupación" prefWidth="300"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <CheckBox fx:id="chkNuevaAgrupacion" text="Nueva agrupación"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtCodigoAgrupacion" promptText="Ejemplo: AGR-001"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtNombreAgrupacion" promptText="Ejemplo: Compañía Teatro Lunar"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </children>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Datos propios de cada tipo (RF6) -->
+        <Label text="Datos de confección" styleClass="seccion"/>
+        <GridPane hgap="12" vgap="8">
+            <children>
+                <Label text="Prenda:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbPrenda" promptText="Seleccione" prefWidth="300"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Tela (0,5 a 8 m):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtMetrosTela" promptText="Ejemplo: 2,5"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </children>
+        </GridPane>
+
+        <Label text="Datos de ajuste" styleClass="seccion"/>
+        <GridPane hgap="12" vgap="8">
+            <children>
+                <Label text="Tipo de ajuste:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbTipoAjuste" promptText="Seleccione" prefWidth="300"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Zonas (1 a 4):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtZonas" promptText="Ejemplo: 2"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </children>
+        </GridPane>
+
+        <Label fx:id="lblError" styleClass="error" wrapText="true" maxWidth="Infinity"/>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <children>
+                <Button text="Cancelar" cancelButton="true" onAction="#onCancelar"/>
+                <Button text="Guardar" defaultButton="true" styleClass="boton-principal" onAction="#onGuardar"/>
+            </children>
+        </HBox>
+
+    </children>
+
+</VBox>

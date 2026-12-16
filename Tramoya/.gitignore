@@ -1,0 +1,5 @@
+# Carpetas generadas por Maven e IntelliJ (no se suben al repositorio)
+target/
+.idea/
+*.iml
+out/

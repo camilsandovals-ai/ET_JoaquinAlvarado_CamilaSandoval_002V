@@ -1,0 +1,71 @@
+ATELIER DE VESTUARIO ESCÉNICO TRAMOYA - DSY1102 EFT
+===================================================
+
+CÓMO EJECUTAR
+-------------
+1. Inicia MySQL (XAMPP) y ejecuta tramoya.sql (phpMyAdmin > pestaña SQL a nivel de servidor,
+   o MySQL Workbench). Crea la base de datos "tramoya" con sus tablas.
+2. Si tu MySQL tiene contraseña, cámbiala en src/main/resources/database.properties (db.password).
+3. En IntelliJ: File > Open > carpeta del proyecto (proyecto Maven). Recarga Maven.
+4. Ejecuta la clase cl.duoc.tramoya.Launcher.
+
+ESTRUCTURA
+----------
+cl.duoc.tramoya            App, Launcher
+  model                    IValorizable, EncargoVestuario (abstracta), Confeccion, Ajuste, Agrupacion
+  config                   ConexionBD (lee database.properties; ninguna otra clase conoce esos datos)
+  dao                      EncargoDAO, AgrupacionDAO (interfaces), EncargoMySqlDAO, AgrupacionMySqlDAO,
+                           PersistenciaException
+  repository               EncargoRepository (datos en memoria + reglas R1, R2, R3)
+  controller               PrincipalController, FormularioEncargoController
+resources/database.properties  URL, usuario y contraseña de MySQL
+resources/.../view         principal.fxml, formulario-encargo.fxml, estilos.css
+tramoya.sql                script de la base de datos (raíz del proyecto)
+
+DÓNDE ESTÁ CADA REQUISITO
+-------------------------
+C1 Herencia/abstracta ..... EncargoVestuario (abstracta) -> Confeccion, Ajuste
+C2 Polimorfismo ........... calcularValor() en Confeccion y Ajuste
+C3 Interfaz ............... IValorizable.calcularValor()
+C4 Uno a muchos ........... Agrupacion tiene List<EncargoVestuario>; FK encargo.agrupacion_codigo
+C5 Identificador .......... EncargoVestuario.setCodigo (VES-0000, sin setter público); PK en la BD
+C6 Estados ................ EncargoVestuario.ESTADOS; constructor de encargo nuevo = Registrado;
+                            cambio con el botón "Avanzar estado" o desde Editar
+C7 Validaciones ........... setters del modelo (IllegalArgumentException) + CHECK en tramoya.sql
+C8 Datos ficticios ........ sin datos reales ni servicios externos
+RF1 Registrar ............. formulario-encargo.fxml (vista secundaria); agrupación existente o nueva
+RF2 Tabla ................. principal.fxml + PrincipalController.configurarColumnas
+RF3 Búsqueda .............. PrincipalController.aplicarFiltros (código o nombre de agrupación)
+RF4 Editar ................ FormularioEncargoController.cargarEncargo (código no editable)
+RF5 Eliminar .............. PrincipalController.onEliminar (Alert de confirmación)
+RF6 Campos por tipo ....... FormularioEncargoController.actualizarCamposPorTipo
+RF7 Hoja de estilos ....... estilos.css en ambas vistas y en los Alert
+RF8 MySQL ................. dao/*MySqlDAO + config/ConexionBD + database.properties (datos sin archivos)
+
+VARIANTES (se implementaron todas; buscar "R1", "R2", "R3", "R4", "I1"... en el código)
+R1 Avance de estado ....... Botón "Avanzar estado" (PrincipalController.onAvanzarEstado ->
+                            EncargoRepository.avanzarEstado -> EncargoDAO.actualizarEstado);
+                            EncargoVestuario.validarCambioEstado / estaCerrado; Editar y Eliminar
+                            se deshabilitan si el encargo está Cerrado
+R2 Límite por agrupación .. EncargoRepository.validarLimitePorAgrupacion (máx. 5)
+R3 Capacidad por tipo ..... EncargoRepository.registrar (máx. 8 activos por tipo, sin Cerrados)
+R4 Descuento por cantidad . EncargoVestuario.aplicarDescuentoPorCantidad (10 % con 3+ encargos)
+I1 Tema ................... estilos.css (burdeo, dorado y lino)
+I2 Estado visible ......... PrincipalController.configurarFilasPorEstado + clases fila-* en estilos.css
+I3 Filtro por tipo ........ cmbFiltroTipo combinado con la búsqueda en aplicarFiltros
+I4 Indicadores ............ lblCantidadEncargos y lblValorTotal (actualizarIndicadores)
+
+DECISIONES DEL EQUIPO
+---------------------
+- Código de agrupación: formato AGR-000 (el caso no lo define).
+- El código del encargo lo ingresa el usuario y se valida (formato y que no se repita).
+- La fecha de registro es la del día en que se registra y no se edita.
+- El tipo de encargo no cambia al editar.
+
+DATOS DE PRUEBA (ficticios)
+---------------------------
+VES-0001 Confección, Vestido, 2,5 m, 2 unid., AGR-001 Compañía Teatro Lunar -> $76.000
+VES-0002 Ajuste, Cintura, 2 zonas, 3 unid., AGR-002 Ballet Brisa Sur       -> $39.000
+VES-0003 Confección, Chaqueta, 1,5 m, 1 unid., AGR-001                     -> $28.000
+VES-0004 Ajuste, Basta, 1 zona, 4 unid., AGR-001                           -> $20.000
+Con el 3.er encargo de AGR-001 se aplica R4: 68.400 / 25.200 / 18.000. Total: $150.600.
